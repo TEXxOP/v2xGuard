@@ -178,3 +178,73 @@ class KinematicIntersectionSim(SimulatorBackend):
         self._record_occupancy(0.0)
         return result
 
+    # ------------------------------------------------------------------- integration
+    def _advance(self, state: VehicleState, accel: float) -> VehicleState:
+        """Trapezoidal integration with a non-negative speed floor.
+
+        Trapezoidal rather than explicit Euler so that a braking vehicle stops at the
+        correct place instead of overshooting by up to v*dt -- an artefact that would
+        directly bias the minimum-TTC and collision metrics.
+        """
+        c = self.config
+        dt = c.dt_s
+        accel = max(c.decel_max_mps2, min(c.accel_max_mps2, accel))
+
+        v0 = state.speed_mps
+        v1 = v0 + accel * dt
+        if v1 < 0.0:
+            # Vehicle reaches standstill part-way through the step.
+            t_stop = v0 / abs(accel) if accel != 0 else 0.0
+            travel = 0.5 * v0 * t_stop
+            v1 = 0.0
+        else:
+            travel = 0.5 * (v0 + v1) * dt
+
+        rad = math.radians(state.heading_deg % 360.0)
+        return state.moved(
+            x_m=state.x_m + travel * math.cos(rad),
+            y_m=state.y_m + travel * math.sin(rad),
+            speed_mps=v1,
+            accel_mps2=accel,
+        )
+
+    def _cruise_accel(self, state: VehicleState, target: float) -> float:
+        """Free-flow controller: close the gap to target speed, comfort-limited."""
+        c = self.config
+        error = target - state.speed_mps
+        return max(-c.accel_cruise_mps2, min(c.accel_cruise_mps2, error / c.dt_s))
+
+    def step(self, ego_accel_cmd: Optional[float] = None) -> StepResult:
+        if self._done:
+            return self.trace[-1]
+
+        c = self.config
+        ego = self._states[c.ego_id]
+        remote = self._states[c.remote_id]
+
+        ego_accel = (
+            self._cruise_accel(ego, c.ego_target_speed_mps)
+            if ego_accel_cmd is None
+            else float(ego_accel_cmd)
+        )
+        # The conflicting vehicle is an ordinary road user: it never yields, because the
+        # blind intersection gives it no reason to expect the ego.
+        remote_accel = self._cruise_accel(remote, c.remote_target_speed_mps)
+
+        self._states = {
+            c.ego_id: self._advance(ego, ego_accel),
+            c.remote_id: self._advance(remote, remote_accel),
+        }
+        self._time_ms += int(round(c.dt_s * 1000))
+        t_s = self._time_ms / 1000.0
+
+        self._collision = self._collision or boxes_overlap(
+            self._states[c.ego_id], self._states[c.remote_id]
+        )
+        self._record_occupancy(t_s)
+        self._done = self._collision or self._termination_reached(t_s)
+
+        result = StepResult(
+            time_ms=self._time_ms,
+            states=dict(self._states),
+            collision=self._collision,
