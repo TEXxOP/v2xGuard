@@ -1,4 +1,4 @@
-﻿"""Dependency-free deterministic blind-intersection twin.
+"""Dependency-free deterministic blind-intersection twin.
 
 Scenario layout (metres, origin at the junction centre)::
 
@@ -248,3 +248,71 @@ class KinematicIntersectionSim(SimulatorBackend):
             time_ms=self._time_ms,
             states=dict(self._states),
             collision=self._collision,
+            done=self._done,
+        )
+        self.trace.append(result)
+        return result
+
+    def _record_occupancy(self, t_s: float) -> None:
+        for vid, st in self._states.items():
+            self.occupancy.update(
+                vid, self.network.in_conflict_area(st.x_m, st.y_m), t_s
+            )
+
+    def _termination_reached(self, t_s: float) -> bool:
+        c = self.config
+        if t_s >= c.max_time_s:
+            return True
+        ego = self._states[c.ego_id]
+        remote = self._states[c.remote_id]
+        both_past = ego.y_m > c.exit_distance_m and remote.x_m > c.exit_distance_m
+        # A permanently stopped ego would otherwise spin until max_time_s; that is fine
+        # and is recorded as a (large) travel-time penalty rather than special-cased.
+        return both_past
+
+    # --------------------------------------------------------------------- perception
+    def has_line_of_sight(self) -> bool:
+        c = self.config
+        ego = self._states[c.ego_id]
+        remote = self._states[c.remote_id]
+        if self.network.in_conflict_area(
+            ego.x_m, ego.y_m
+        ) or self.network.in_conflict_area(remote.x_m, remote.y_m):
+            return True
+        if abs(ego.y_m) <= c.los_range_m and abs(remote.x_m) <= c.los_range_m:
+            return True
+        # From the corner the ego can see some way along the crossing road.
+        return (
+            abs(ego.y_m) <= c.corner_sight_m
+            and abs(remote.x_m) <= c.corner_sight_range_m
+        )
+
+    def observes_conflict_area(self) -> bool:
+        """True when the ego's own sensors cover the junction and its approaches.
+
+        This distinguishes *seeing an empty intersection* from *having no information*,
+        which the safety policy needs in order to ever proceed. Without it, a detector that
+        rejects every message leaves the ego stopped at the stop line for the remainder of
+        the run -- an artefact of the sight model that would be reported as a denial-of-
+        service caused by the attack.
+        """
+        return abs(self._states[self.config.ego_id].y_m) <= self.config.corner_sight_m
+
+    @property
+    def time_ms(self) -> int:
+        return self._time_ms
+
+    @property
+    def states(self) -> Dict[str, VehicleState]:
+        return dict(self._states)
+
+    @property
+    def collision(self) -> bool:
+        return self._collision
+
+    def close(self) -> None:
+        """No external resources to release."""
+        return None
+
+
+__all__ = ["KinematicIntersectionSim", "ScenarioConfig", "OccupancyLog"]
