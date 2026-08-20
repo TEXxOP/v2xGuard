@@ -1,4 +1,4 @@
-﻿"""Road geometry for the blind-intersection scenario.
+"""Road geometry for the blind-intersection scenario.
 
 Provides the drivable region R and the distance d(z, R) used by the kinematic
 plausibility detector, equation (2) of the synopsis.
@@ -68,3 +68,49 @@ class RoadNetwork:
     def distance_to_road(self, x: float, y: float) -> float:
         """d(z, R): distance to the nearest drivable corridor, 0.0 if on-road."""
         return min(c.distance(x, y) for c in self.corridors)
+
+    def is_on_road(self, x: float, y: float, tolerance: float = 0.0) -> bool:
+        return self.distance_to_road(x, y) <= tolerance
+
+    def in_conflict_area(self, x: float, y: float) -> bool:
+        """True when the point lies inside the shared intersection square."""
+        h = self.conflict_half_size
+        return abs(x) <= h and abs(y) <= h
+
+    def distance_to_conflict_area(self, x: float, y: float, heading_deg: float) -> float:
+        """Signed along-path distance from (x, y) to the conflict-area entry edge.
+
+        Positive means the conflict area is still ahead, negative means the vehicle has
+        already entered or passed it. Uses the dominant heading axis, which is exact for
+        this orthogonal network and avoids inventing a curvilinear coordinate system.
+        """
+        h = self.conflict_half_size
+        rad = math.radians(heading_deg % 360.0)
+        cos_h, sin_h = math.cos(rad), math.sin(rad)
+
+        if abs(cos_h) >= abs(sin_h):  # travelling predominantly along x
+            return (-h - x) if cos_h >= 0 else (x - h)
+        return (-h - y) if sin_h >= 0 else (y - h)
+
+
+def blind_intersection(
+    half_width: float = 3.2,
+    arm_length: float = 200.0,
+    conflict_half_size: float = 3.2,
+) -> RoadNetwork:
+    """The scenario network: one E-W corridor and one N-S corridor crossing at origin.
+
+    Sight lines are occluded by buildings in the four quadrants, which is what makes the
+    intersection "blind" and forces the ego vehicle to rely on V2X rather than on its own
+    line-of-sight perception. Occlusion itself is modelled in the simulator, not here.
+    """
+    return RoadNetwork(
+        corridors=(
+            Corridor("x", 0.0, half_width, (-arm_length, arm_length), name="EW"),
+            Corridor("y", 0.0, half_width, (-arm_length, arm_length), name="NS"),
+        ),
+        conflict_half_size=conflict_half_size,
+    )
+
+
+__all__ = ["Corridor", "RoadNetwork", "blind_intersection"]
