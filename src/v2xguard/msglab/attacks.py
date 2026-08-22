@@ -1,4 +1,4 @@
-﻿"""Attack injectors: position spoofing and replay.
+"""Attack injectors: position spoofing and replay.
 
 Both attacks assume a *correctly authenticated* sender transmitting incorrect data --
 the threat model from van der Heijden et al. (2019) that cryptography does not address.
@@ -118,3 +118,106 @@ class AttackInjector:
 
         if self.config.attack_type == ATTACK_POSITION_SPOOF:
             return self._spoof(event)
+        if self.config.attack_type == ATTACK_REPLAY:
+            return self._replay(event, t_s)
+        return event
+
+    # ----------------------------------------------------------------- position spoof
+    def _spoof(self, event: MessageEvent) -> MessageEvent:
+        c = self.config
+        rad = math.radians(event.heading_deg % 360.0)
+        if c.offset_direction == LONGITUDINAL:
+            dx, dy = math.cos(rad), math.sin(rad)
+        else:  # lateral: rotate the heading by +90 degrees
+            dx, dy = -math.sin(rad), math.cos(rad)
+
+        self.n_attacked += 1
+        payload = event.to_dict()
+        payload.update(
+            x_m=event.x_m + c.offset_m * dx,
+            y_m=event.y_m + c.offset_m * dy,
+            label=LABEL_POSITION_SPOOF,
+            attack_params=c.as_params(),
+        )
+        return MessageEvent(**payload)
+
+    # ------------------------------------------------------------------------ replay
+    def _replay(self, event: MessageEvent, t_s: float) -> MessageEvent:
+        c = self.config
+        if c.replay_rate < 1.0 and self.rng.random() >= c.replay_rate:
+            return event
+
+        target_ms = int(round((t_s - c.replay_delay_s) * 1000.0))
+        stale = self._closest_history(target_ms)
+        if stale is None:
+            # No message old enough yet: the attacker cannot replay what it never sent.
+            return event
+
+        self.n_attacked += 1
+        payload = stale.to_dict()
+        # The replayed frame keeps its ORIGINAL timestamp and sequence number: that is
+        # exactly what makes it detectable by freshness and duplicate-sequence checks,
+        # and re-stamping it would silently turn this into a different attack.
+        payload.update(label=LABEL_REPLAY, attack_params=c.as_params())
+        return MessageEvent(**payload)
+
+    def _closest_history(self, target_ms: int) -> Optional[MessageEvent]:
+        candidates = [e for e in self._history if e.sim_time_ms <= target_ms]
+        if not candidates:
+            return None
+        return max(candidates, key=lambda e: e.sim_time_ms)
+
+    def stats(self) -> Dict[str, object]:
+        return {
+            "attack_type": self.config.attack_type,
+            "n_attacked": self.n_attacked,
+            "history_len": len(self._history),
+        }
+
+
+#: Attack magnitude levels used as an experiment factor.
+def spoof_levels(direction: str) -> Dict[str, AttackConfig]:
+    """Position-spoof configurations at three magnitudes for one offset direction."""
+    return {
+        f"spoof_{direction}_small": AttackConfig(
+            ATTACK_POSITION_SPOOF, offset_m=5.0, offset_direction=direction, start_s=1.0
+        ),
+        f"spoof_{direction}_medium": AttackConfig(
+            ATTACK_POSITION_SPOOF, offset_m=15.0, offset_direction=direction, start_s=1.0
+        ),
+        f"spoof_{direction}_large": AttackConfig(
+            ATTACK_POSITION_SPOOF, offset_m=40.0, offset_direction=direction, start_s=1.0
+        ),
+    }
+
+
+def replay_levels() -> Dict[str, AttackConfig]:
+    return {
+        "replay_short": AttackConfig(ATTACK_REPLAY, replay_delay_s=0.5, start_s=1.0),
+        "replay_medium": AttackConfig(ATTACK_REPLAY, replay_delay_s=2.0, start_s=1.0),
+        "replay_long": AttackConfig(ATTACK_REPLAY, replay_delay_s=4.0, start_s=1.0),
+    }
+
+
+def all_attack_levels() -> Dict[str, AttackConfig]:
+    levels: Dict[str, AttackConfig] = {"benign": AttackConfig(ATTACK_NONE)}
+    levels.update(spoof_levels(LONGITUDINAL))
+    levels.update(spoof_levels(LATERAL))
+    levels.update(replay_levels())
+    return levels
+
+
+__all__ = [
+    "AttackConfig",
+    "AttackInjector",
+    "ATTACK_NONE",
+    "ATTACK_POSITION_SPOOF",
+    "ATTACK_REPLAY",
+    "ATTACK_TYPES",
+    "LATERAL",
+    "LONGITUDINAL",
+    "OFFSET_DIRECTIONS",
+    "spoof_levels",
+    "replay_levels",
+    "all_attack_levels",
+]
