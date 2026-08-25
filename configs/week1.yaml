@@ -1,0 +1,66 @@
+# V2X-Guard week-1 pre-registered design.
+#
+# This file IS the pre-registration. Commit it before running, then run:
+#
+#     PYTHONPATH=src python3 -m v2xguard.cli run --config configs/week1.yaml
+#
+# Every value here is hashed into the design hash recorded in `manifest.json` and in each
+# per-run manifest, so a reviewer can confirm that the design was fixed before the numbers
+# existed. Unknown or misspelled keys are rejected rather than ignored: a typo that silently
+# fell back to a default would let the hash certify a design that never ran.
+#
+# The values below are the ones that produced `results/week1/`; the design hash they yield is
+#   df307e0dac9e5f9541b6c006c333134e350541b8642742efe73b7898e12788ae
+# Change anything here and that hash changes, which is the point.
+
+experiment_id: week1
+output_dir: results/week1
+
+# ---------------------------------------------------------------------------- factors
+# 3 detectors x 10 attack levels x 3 disturbance levels x 12 evaluation seeds = 1080 runs.
+detector_ids:
+  - plausibility        # kinematic / map plausibility: off-road distance, speed, acceleration
+  - trajectory          # constant-velocity residual, freshness, duplicate & regressed sequence
+  - combined            # union of the two: flags a message if either component flags it
+
+# Attack severity is a factor, not a fixed setting, so the classification-to-safety gap can be
+# read as a function of how aggressive the falsification is. Lateral and longitudinal position
+# offsets are separated deliberately: they are equally "position spoofing" to a detector but
+# have opposite safety consequences, and pooling them would average the effect away.
+attack_levels:
+  - benign
+  - spoof_longitudinal_small
+  - spoof_longitudinal_medium
+  - spoof_longitudinal_large
+  - spoof_lateral_small
+  - spoof_lateral_medium
+  - spoof_lateral_large
+  - replay_short
+  - replay_medium
+  - replay_long
+
+# Channel loss/latency and GNSS noise co-occur in the field, so they are one factor.
+disturbance_levels:
+  - clean
+  - nominal
+  - degraded
+
+# ------------------------------------------------------------------------------ seeds
+# Calibration and evaluation seeds are disjoint and split before calibration runs, so no
+# threshold is ever fitted on a seed it is later scored on. seed_base fixes the whole draw.
+seed_base: 1000
+n_calibration_seeds: 8      # seeds 1000-1007, benign only
+n_evaluation_seeds: 12      # seeds 1008-1019, reserved before any threshold is fitted
+
+# ------------------------------------------------------------------------ calibration
+# Thresholds are fitted on benign runs only, at target_fpr/3 per component (Bonferroni, three
+# components), with a safety factor applied to the fitted quantile so the union detector's
+# total false-positive rate stays inside the budget rather than at its edge.
+target_fpr: 0.01
+safety_factor: 1.25
+
+# ------------------------------------------------------------------------- bookkeeping
+n_bootstrap: 2000           # percentile bootstrap resamples, over runs
+audit_seeds_per_cell: 1     # full event logs retained per cell; metrics use every run
+overwrite: true
+notes: "Week-1 deterministic safety baseline; no generative model in the loop."

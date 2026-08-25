@@ -1,0 +1,35 @@
+# Smoke design: same protocol, small enough to finish in a few seconds.
+#
+#     PYTHONPATH=src python3 -m v2xguard.cli run --config configs/smoke.yaml
+#
+# Use this to check that a change did not break the pipeline. Do NOT read results from it: four
+# evaluation seeds cannot support a bootstrap interval, and only one attack of each family is
+# present, so the classification-to-safety comparison has almost no power. It exists to
+# exercise the code path, not to measure anything.
+
+experiment_id: smoke
+output_dir: results/smoke
+
+detector_ids: [plausibility, trajectory, combined]
+
+# One attack per family, at the severity where each family is most visible: the longitudinal
+# offset that actually hurts, the lateral offset that is easy to detect, and a replay.
+attack_levels:
+  - benign
+  - spoof_longitudinal_large
+  - spoof_lateral_medium
+  - replay_medium
+
+disturbance_levels: [nominal]
+
+seed_base: 1000
+n_calibration_seeds: 3
+n_evaluation_seeds: 4
+
+target_fpr: 0.01
+safety_factor: 1.25
+
+n_bootstrap: 400
+audit_seeds_per_cell: 1
+overwrite: true
+notes: "Smoke design: exercises the protocol end to end; not a measurement."
