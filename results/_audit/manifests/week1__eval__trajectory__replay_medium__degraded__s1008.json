@@ -1,0 +1,23 @@
+{
+  "attack_level": "replay_medium",
+  "config_hash": "df307e0dac9e5f9541b6c006c333134e350541b8642742efe73b7898e12788ae",
+  "created_utc": "2026-08-23T18:31:38+00:00",
+  "detector_id": "trajectory",
+  "disturbance_level": "degraded",
+  "events_path": "results/_audit/events/week1__eval__trajectory__replay_medium__degraded__s1008.jsonl",
+  "events_sha256": "8827c99c978b0654b10b7dd4a93f450e5ea83a3da29f0aab403995d77913284a",
+  "extra": {
+    "steps_taken": 140,
+    "thresholds": {
+      "eps_road_m": 3.110486434919457,
+      "tau_age_ms": 336.33333333333354,
+      "tau_r_m": 11.678452472905352
+    }
+  },
+  "n_events": 121,
+  "role": "evaluation",
+  "run_id": "week1:eval:trajectory:replay_medium:degraded:s1008",
+  "scenario_id": "blind_intersection_v1",
+  "seed": 1008,
+  "software_version": "v2xguard-0.1.0"
+}

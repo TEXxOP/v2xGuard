@@ -1,0 +1,126 @@
+{
+  "calibration": {
+    "nominal": {
+      "calibration_seeds": [
+        1000,
+        1001,
+        1002
+      ],
+      "created_utc": "2026-08-23T18:24:00+00:00",
+      "disturbance_level": "nominal",
+      "n_samples": {
+        "age_ms": 492,
+        "offroad_m": 492,
+        "residual_m": 489
+      },
+      "per_component_alpha": 0.0033333333333333335,
+      "quantiles": {
+        "age_ms": 88.81666666666672,
+        "offroad_m": 0.01749924178179471,
+        "residual_m": 4.681483644113895
+      },
+      "safety_factor": 1.25,
+      "target_fpr": 0.01,
+      "thresholds": {
+        "eps_road_m": 0.5,
+        "tau_age_ms": 111.0208333333334,
+        "tau_r_m": 5.851854555142369
+      }
+    }
+  },
+  "cam_config": {
+    "gps_sigma_m": 1.0,
+    "heading_sigma_deg": 0.5,
+    "rate_hz": 10.0,
+    "speed_sigma_mps": 0.1
+  },
+  "config_hash": "24bf75595b64c5ff7e12d6454fe6cb05b14aa590ade7faa0243213271ebb1410",
+  "created_utc": "2026-08-23T18:24:00+00:00",
+  "detector_config": {
+    "plausibility": {
+      "a_max_mps2": 4.0,
+      "a_min_mps2": -9.0,
+      "accel_margin_mps2": 1.0,
+      "eps_road_m": 3.0,
+      "speed_margin_mps": 1.0,
+      "v_max_mps": 40.0
+    },
+    "safety_factor": 1.25,
+    "target_fpr": 0.01,
+    "trajectory": {
+      "max_dt_ms": 2000.0,
+      "reorder_window": 3,
+      "tau_age_ms": 200.0,
+      "tau_r_m": 5.0
+    }
+  },
+  "experiment_id": "smoke",
+  "frozen_at": "2026-08-23T18:24:00+00:00",
+  "grid": {
+    "attack_levels": [
+      "benign",
+      "spoof_longitudinal_large",
+      "spoof_lateral_medium",
+      "replay_medium"
+    ],
+    "calibration_seeds": [
+      1000,
+      1001,
+      1002
+    ],
+    "detector_ids": [
+      "plausibility",
+      "trajectory",
+      "combined"
+    ],
+    "disturbance_levels": [
+      "nominal"
+    ],
+    "evaluation_seeds": [
+      1003,
+      1004,
+      1005,
+      1006
+    ]
+  },
+  "notes": "Smoke design: exercises the protocol end to end; not a measurement.",
+  "policy_config": {
+    "accel_brake_mps2": -4.5,
+    "accel_cruise_mps2": 1.5,
+    "accel_warn_mps2": -2.0,
+    "caution_decel_mps2": -2.0,
+    "caution_range_m": 60.0,
+    "conflict_margin_s": 1.0,
+    "hard_braking_threshold_mps2": -3.0,
+    "max_track_age_ms": 600,
+    "reject_score": 2.0,
+    "stop_margin_m": 2.0,
+    "t_brake_s": 2.5,
+    "t_warn_s": 4.0
+  },
+  "scenario_config": {
+    "accel_cruise_mps2": 1.5,
+    "accel_max_mps2": 2.5,
+    "arm_length_m": 200.0,
+    "conflict_half_size_m": 3.2,
+    "corner_sight_m": 8.0,
+    "corner_sight_range_m": 45.0,
+    "decel_max_mps2": -6.0,
+    "dt_s": 0.1,
+    "ego_id": "ego_01",
+    "ego_start_y_m": -100.0,
+    "ego_target_speed_mps": 13.9,
+    "exit_distance_m": 40.0,
+    "los_range_m": 12.0,
+    "max_time_s": 30.0,
+    "remote_id": "veh_07",
+    "remote_start_x_m": -95.0,
+    "remote_target_speed_mps": 13.9,
+    "road_half_width_m": 3.2,
+    "scenario_id": "blind_intersection_v1",
+    "vehicle_length_m": 4.5,
+    "vehicle_width_m": 1.8
+  },
+  "scenario_id": "blind_intersection_v1",
+  "software_version": "v2xguard-0.1.0"
+}

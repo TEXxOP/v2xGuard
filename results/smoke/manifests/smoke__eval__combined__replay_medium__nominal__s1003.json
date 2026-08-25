@@ -1,0 +1,23 @@
+{
+  "attack_level": "replay_medium",
+  "config_hash": "24bf75595b64c5ff7e12d6454fe6cb05b14aa590ade7faa0243213271ebb1410",
+  "created_utc": "2026-08-23T18:24:07+00:00",
+  "detector_id": "combined",
+  "disturbance_level": "nominal",
+  "events_path": "results/smoke/events/smoke__eval__combined__replay_medium__nominal__s1003.jsonl",
+  "events_sha256": "6e0603fe65ba1b3e747d75e4593a341f4a418d722c93c3326b5755521947aa0a",
+  "extra": {
+    "steps_taken": 140,
+    "thresholds": {
+      "eps_road_m": 0.5,
+      "tau_age_ms": 111.0208333333334,
+      "tau_r_m": 5.851854555142369
+    }
+  },
+  "n_events": 138,
+  "role": "evaluation",
+  "run_id": "smoke:eval:combined:replay_medium:nominal:s1003",
+  "scenario_id": "blind_intersection_v1",
+  "seed": 1003,
+  "software_version": "v2xguard-0.1.0"
+}

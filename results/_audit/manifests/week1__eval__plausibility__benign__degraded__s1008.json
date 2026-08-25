@@ -1,0 +1,23 @@
+{
+  "attack_level": "benign",
+  "config_hash": "df307e0dac9e5f9541b6c006c333134e350541b8642742efe73b7898e12788ae",
+  "created_utc": "2026-08-23T18:31:18+00:00",
+  "detector_id": "plausibility",
+  "disturbance_level": "degraded",
+  "events_path": "results/_audit/events/week1__eval__plausibility__benign__degraded__s1008.jsonl",
+  "events_sha256": "e634f01b37a3cf705c832294fa175d7a11339259223c827f5fbcbeb897298193",
+  "extra": {
+    "steps_taken": 131,
+    "thresholds": {
+      "eps_road_m": 3.110486434919457,
+      "tau_age_ms": 336.33333333333354,
+      "tau_r_m": 11.678452472905352
+    }
+  },
+  "n_events": 111,
+  "role": "evaluation",
+  "run_id": "week1:eval:plausibility:benign:degraded:s1008",
+  "scenario_id": "blind_intersection_v1",
+  "seed": 1008,
+  "software_version": "v2xguard-0.1.0"
+}

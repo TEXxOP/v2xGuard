@@ -1,0 +1,23 @@
+{
+  "attack_level": "replay_short",
+  "config_hash": "df307e0dac9e5f9541b6c006c333134e350541b8642742efe73b7898e12788ae",
+  "created_utc": "2026-08-23T12:27:04+00:00",
+  "detector_id": "plausibility",
+  "disturbance_level": "clean",
+  "events_path": "results/week1/events/week1__eval__plausibility__replay_short__clean__s1008.jsonl",
+  "events_sha256": "3c32f9c1d1296e449db4939f430180f0da3555320dbdc54056a8e3e62c8616bf",
+  "extra": {
+    "steps_taken": 138,
+    "thresholds": {
+      "eps_road_m": 0.5,
+      "tau_age_ms": 60.0,
+      "tau_r_m": 1.7334755811985614
+    }
+  },
+  "n_events": 137,
+  "role": "evaluation",
+  "run_id": "week1:eval:plausibility:replay_short:clean:s1008",
+  "scenario_id": "blind_intersection_v1",
+  "seed": 1008,
+  "software_version": "v2xguard-0.1.0"
+}

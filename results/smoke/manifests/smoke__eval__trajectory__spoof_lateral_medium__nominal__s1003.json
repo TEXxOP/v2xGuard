@@ -1,0 +1,23 @@
+{
+  "attack_level": "spoof_lateral_medium",
+  "config_hash": "24bf75595b64c5ff7e12d6454fe6cb05b14aa590ade7faa0243213271ebb1410",
+  "created_utc": "2026-08-23T18:24:05+00:00",
+  "detector_id": "trajectory",
+  "disturbance_level": "nominal",
+  "events_path": "results/smoke/events/smoke__eval__trajectory__spoof_lateral_medium__nominal__s1003.jsonl",
+  "events_sha256": "cd366180119b892c9af4f645a200c4bc776febe3132047628b174943e9754e9a",
+  "extra": {
+    "steps_taken": 134,
+    "thresholds": {
+      "eps_road_m": 0.5,
+      "tau_age_ms": 111.0208333333334,
+      "tau_r_m": 5.851854555142369
+    }
+  },
+  "n_events": 132,
+  "role": "evaluation",
+  "run_id": "smoke:eval:trajectory:spoof_lateral_medium:nominal:s1003",
+  "scenario_id": "blind_intersection_v1",
+  "seed": 1003,
+  "software_version": "v2xguard-0.1.0"
+}

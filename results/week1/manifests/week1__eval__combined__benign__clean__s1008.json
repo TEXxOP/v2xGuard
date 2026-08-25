@@ -1,0 +1,23 @@
+{
+  "attack_level": "benign",
+  "config_hash": "df307e0dac9e5f9541b6c006c333134e350541b8642742efe73b7898e12788ae",
+  "created_utc": "2026-08-23T12:26:49+00:00",
+  "detector_id": "combined",
+  "disturbance_level": "clean",
+  "events_path": "results/week1/events/week1__eval__combined__benign__clean__s1008.jsonl",
+  "events_sha256": "118031176001f1e49e103d031ef6662e835aa644b112e73d99661e626a6d9383",
+  "extra": {
+    "steps_taken": 137,
+    "thresholds": {
+      "eps_road_m": 0.5,
+      "tau_age_ms": 60.0,
+      "tau_r_m": 1.7334755811985614
+    }
+  },
+  "n_events": 136,
+  "role": "evaluation",
+  "run_id": "week1:eval:combined:benign:clean:s1008",
+  "scenario_id": "blind_intersection_v1",
+  "seed": 1008,
+  "software_version": "v2xguard-0.1.0"
+}

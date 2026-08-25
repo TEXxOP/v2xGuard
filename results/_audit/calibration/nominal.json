@@ -1,0 +1,32 @@
+{
+  "calibration_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007
+  ],
+  "created_utc": "2026-08-23T18:30:23+00:00",
+  "disturbance_level": "nominal",
+  "n_samples": {
+    "age_ms": 1195,
+    "offroad_m": 1195,
+    "residual_m": 1187
+  },
+  "per_component_alpha": 0.0033333333333333335,
+  "quantiles": {
+    "age_ms": 91.01999999999998,
+    "offroad_m": 0.0,
+    "residual_m": 4.670608283953623
+  },
+  "safety_factor": 1.25,
+  "target_fpr": 0.01,
+  "thresholds": {
+    "eps_road_m": 0.5,
+    "tau_age_ms": 113.77499999999998,
+    "tau_r_m": 5.838260354942029
+  }
+}

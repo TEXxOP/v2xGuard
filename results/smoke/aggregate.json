@@ -1,0 +1,1719 @@
+{
+  "cells": [
+    {
+      "attack_level": "benign",
+      "detector_id": "combined",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_f1": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_fpr": {
+          "ci_hi": 0.005555555555555556,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.001851851851851852
+        },
+        "cls_precision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 1,
+          "point": 0.0
+        },
+        "cls_recall": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 16.1,
+          "ci_lo": 13.7,
+          "n": 4,
+          "point": 14.525
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 0.75,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.25
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 3.294334545979494,
+          "ci_lo": 3.164850665470349,
+          "n": 4,
+          "point": 3.2295926057249216
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 21.195482652565858,
+          "ci_lo": 15.865263943596952,
+          "n": 4,
+          "point": 17.864590277478428
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 2.3590331438889733,
+          "ci_lo": 2.024195215200605,
+          "n": 4,
+          "point": 2.1607909012781477
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 5.175000000000001,
+          "ci_lo": 2.700000000000001,
+          "n": 4,
+          "point": 3.5750000000000006
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 0,
+        "cls_detection_latency_ms": 0,
+        "cls_f1": 0,
+        "cls_fpr": 4,
+        "cls_precision": 1,
+        "cls_recall": 0,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "replay_medium",
+      "detector_id": "combined",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_f1": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_recall": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 14.0,
+          "ci_lo": 14.0,
+          "n": 4,
+          "point": 14.0
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 2.0,
+          "ci_lo": 2.0,
+          "n": 4,
+          "point": 2.0
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 4.495437315830075,
+          "ci_lo": 4.495437315830075,
+          "n": 4,
+          "point": 4.495437315830075
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 10.440457172913632,
+          "ci_lo": 10.440457172913632,
+          "n": 4,
+          "point": 10.440457172913632
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 1.4698981871707923,
+          "ci_lo": 1.4698981871707923,
+          "n": 4,
+          "point": 1.4698981871707923
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 2.0999999999999996,
+          "ci_lo": 2.0999999999999996,
+          "n": 4,
+          "point": 2.0999999999999996
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 4,
+        "cls_f1": 4,
+        "cls_fpr": 4,
+        "cls_precision": 4,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "detector_id": "combined",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 0.9815685543964232,
+          "ci_lo": 0.9747505778120185,
+          "n": 4,
+          "point": 0.9779360191593625
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_f1": {
+          "ci_hi": 0.9784956699425902,
+          "ci_lo": 0.9746208291203236,
+          "n": 4,
+          "point": 0.9766202283698084
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_recall": {
+          "ci_hi": 0.9578986587183308,
+          "ci_lo": 0.9505007704160248,
+          "n": 4,
+          "point": 0.9543149612266034
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 13.299999999999999,
+          "ci_lo": 12.3,
+          "n": 4,
+          "point": 12.8
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 2.0,
+          "ci_lo": 1.25,
+          "n": 4,
+          "point": 1.75
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 4.495437315830075,
+          "ci_lo": 4.495437315830075,
+          "n": 4,
+          "point": 4.495437315830075
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 10.306810555374136,
+          "ci_lo": 10.069860218116876,
+          "n": 4,
+          "point": 10.201179642979293
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 1.4698981871707923,
+          "ci_lo": 1.4698981871707923,
+          "n": 4,
+          "point": 1.4698981871707923
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 1.8500000000000005,
+          "ci_lo": 1.4000000000000004,
+          "n": 4,
+          "point": 1.6250000000000004
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 4,
+        "cls_f1": 4,
+        "cls_fpr": 4,
+        "cls_precision": 4,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "detector_id": "combined",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 0.6569281671051582,
+          "ci_lo": 0.5113839285714286,
+          "n": 4,
+          "point": 0.5841560478382934
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_f1": {
+          "ci_hi": 0.3108322026232474,
+          "ci_lo": 0.29498834498834503,
+          "n": 4,
+          "point": 0.30295028354729847
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_recall": {
+          "ci_hi": 0.18402338811630847,
+          "ci_lo": 0.17302123552123552,
+          "n": 4,
+          "point": 0.17853868406965753
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 12.5,
+          "ci_lo": 12.5,
+          "n": 4,
+          "point": 12.5
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 32.3766145712436,
+          "ci_lo": 32.3766145712436,
+          "n": 4,
+          "point": 32.3766145712436
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 0.3599999999999639,
+          "ci_lo": 0.3599999999999639,
+          "n": 4,
+          "point": 0.3599999999999639
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 0.17141736517999512,
+          "ci_lo": 0.17141736517999512,
+          "n": 4,
+          "point": 0.17141736517999512
+        },
+        "safe_missed_warning": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 4,
+        "cls_f1": 4,
+        "cls_fpr": 4,
+        "cls_precision": 4,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "benign",
+      "detector_id": "plausibility",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_f1": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_recall": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 16.1,
+          "ci_lo": 13.7,
+          "n": 4,
+          "point": 14.525
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 0.75,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.25
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 3.294334545979494,
+          "ci_lo": 3.164850665470349,
+          "n": 4,
+          "point": 3.2295926057249216
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 21.195482652565858,
+          "ci_lo": 15.865263943596952,
+          "n": 4,
+          "point": 17.864590277478428
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 2.3590331438889733,
+          "ci_lo": 2.024195215200605,
+          "n": 4,
+          "point": 2.1607909012781477
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 5.175000000000001,
+          "ci_lo": 2.700000000000001,
+          "n": 4,
+          "point": 3.5750000000000006
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 0,
+        "cls_detection_latency_ms": 0,
+        "cls_f1": 0,
+        "cls_fpr": 4,
+        "cls_precision": 0,
+        "cls_recall": 0,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "replay_medium",
+      "detector_id": "plausibility",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 0.5,
+          "ci_lo": 0.5,
+          "n": 4,
+          "point": 0.5
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_f1": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_recall": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 14.0,
+          "ci_lo": 14.0,
+          "n": 4,
+          "point": 14.0
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 2.0,
+          "ci_lo": 2.0,
+          "n": 4,
+          "point": 2.0
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 4.495437315830075,
+          "ci_lo": 4.495437315830075,
+          "n": 4,
+          "point": 4.495437315830075
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 10.440457172913632,
+          "ci_lo": 10.440457172913632,
+          "n": 4,
+          "point": 10.440457172913632
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 1.4698981871707923,
+          "ci_lo": 1.4698981871707923,
+          "n": 4,
+          "point": 1.4698981871707923
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 2.0999999999999996,
+          "ci_lo": 2.0999999999999996,
+          "n": 4,
+          "point": 2.0999999999999996
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 0,
+        "cls_f1": 0,
+        "cls_fpr": 4,
+        "cls_precision": 0,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "detector_id": "plausibility",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 0.9827123695976155,
+          "ci_lo": 0.9759244992295839,
+          "n": 4,
+          "point": 0.9793184344135998
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_f1": {
+          "ci_hi": 0.9784956699425902,
+          "ci_lo": 0.9746208291203236,
+          "n": 4,
+          "point": 0.9766202283698084
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_recall": {
+          "ci_hi": 0.9578986587183308,
+          "ci_lo": 0.9505007704160248,
+          "n": 4,
+          "point": 0.9543149612266034
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 13.299999999999999,
+          "ci_lo": 12.3,
+          "n": 4,
+          "point": 12.8
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 2.0,
+          "ci_lo": 1.25,
+          "n": 4,
+          "point": 1.75
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 4.495437315830075,
+          "ci_lo": 4.495437315830075,
+          "n": 4,
+          "point": 4.495437315830075
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 10.306810555374136,
+          "ci_lo": 10.069860218116876,
+          "n": 4,
+          "point": 10.201179642979293
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 1.4698981871707923,
+          "ci_lo": 1.4698981871707923,
+          "n": 4,
+          "point": 1.4698981871707923
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 1.8500000000000005,
+          "ci_lo": 1.4000000000000004,
+          "n": 4,
+          "point": 1.6250000000000004
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 4,
+        "cls_f1": 4,
+        "cls_fpr": 4,
+        "cls_precision": 4,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "detector_id": "plausibility",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 0.5033482142857143,
+          "ci_lo": 0.5,
+          "n": 4,
+          "point": 0.5011160714285714
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_f1": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_recall": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 12.5,
+          "ci_lo": 12.5,
+          "n": 4,
+          "point": 12.5
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 32.3766145712436,
+          "ci_lo": 32.3766145712436,
+          "n": 4,
+          "point": 32.3766145712436
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 0.3599999999999639,
+          "ci_lo": 0.3599999999999639,
+          "n": 4,
+          "point": 0.3599999999999639
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 0.17141736517999512,
+          "ci_lo": 0.17141736517999512,
+          "n": 4,
+          "point": 0.17141736517999512
+        },
+        "safe_missed_warning": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 0,
+        "cls_f1": 0,
+        "cls_fpr": 4,
+        "cls_precision": 0,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "benign",
+      "detector_id": "trajectory",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_f1": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "cls_fpr": {
+          "ci_hi": 0.005555555555555556,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.001851851851851852
+        },
+        "cls_precision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 1,
+          "point": 0.0
+        },
+        "cls_recall": {
+          "ci_hi": null,
+          "ci_lo": null,
+          "n": 0,
+          "point": null
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 16.1,
+          "ci_lo": 13.7,
+          "n": 4,
+          "point": 14.525
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 0.75,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.25
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 3.294334545979494,
+          "ci_lo": 3.164850665470349,
+          "n": 4,
+          "point": 3.2295926057249216
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 21.195482652565858,
+          "ci_lo": 15.865263943596952,
+          "n": 4,
+          "point": 17.864590277478428
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 2.3590331438889733,
+          "ci_lo": 2.024195215200605,
+          "n": 4,
+          "point": 2.1607909012781477
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 5.175000000000001,
+          "ci_lo": 2.700000000000001,
+          "n": 4,
+          "point": 3.5750000000000006
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 0,
+        "cls_detection_latency_ms": 0,
+        "cls_f1": 0,
+        "cls_fpr": 4,
+        "cls_precision": 1,
+        "cls_recall": 0,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "replay_medium",
+      "detector_id": "trajectory",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_f1": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_recall": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 14.0,
+          "ci_lo": 14.0,
+          "n": 4,
+          "point": 14.0
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 2.0,
+          "ci_lo": 2.0,
+          "n": 4,
+          "point": 2.0
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 4.495437315830075,
+          "ci_lo": 4.495437315830075,
+          "n": 4,
+          "point": 4.495437315830075
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 10.440457172913632,
+          "ci_lo": 10.440457172913632,
+          "n": 4,
+          "point": 10.440457172913632
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 1.4698981871707923,
+          "ci_lo": 1.4698981871707923,
+          "n": 4,
+          "point": 1.4698981871707923
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 2.0999999999999996,
+          "ci_lo": 2.0999999999999996,
+          "n": 4,
+          "point": 2.0999999999999996
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 4,
+        "cls_f1": 4,
+        "cls_fpr": 4,
+        "cls_precision": 4,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "detector_id": "trajectory",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 0.640731800500139,
+          "ci_lo": 0.49451962809917355,
+          "n": 4,
+          "point": 0.5660183761164491
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_f1": {
+          "ci_hi": 0.2912017060953231,
+          "ci_lo": 0.27997164312345746,
+          "n": 4,
+          "point": 0.2856340709787724
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_recall": {
+          "ci_hi": 0.17042067470532446,
+          "ci_lo": 0.16277951858709586,
+          "n": 4,
+          "point": 0.16662614494565736
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 13.4,
+          "ci_lo": 13.2,
+          "n": 4,
+          "point": 13.299999999999999
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 3.807283681227722,
+          "ci_lo": 3.6676899259288382,
+          "n": 4,
+          "point": 3.7607524294614274
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 13.952180134749575,
+          "ci_lo": 13.339209121983137,
+          "n": 4,
+          "point": 13.543532792905284
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 1.8089547493447355,
+          "ci_lo": 1.739824274793075,
+          "n": 4,
+          "point": 1.7628677663102952
+        },
+        "safe_missed_warning": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 2.3500000000000005,
+          "ci_lo": 2.200000000000001,
+          "n": 4,
+          "point": 2.275000000000001
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 4,
+        "cls_f1": 4,
+        "cls_fpr": 4,
+        "cls_precision": 4,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "detector_id": "trajectory",
+      "disturbance_level": "nominal",
+      "metrics": {
+        "cls_auroc": {
+          "ci_hi": 0.6569281671051582,
+          "ci_lo": 0.5113839285714286,
+          "n": 4,
+          "point": 0.5841560478382934
+        },
+        "cls_detection_latency_ms": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_f1": {
+          "ci_hi": 0.3108322026232474,
+          "ci_lo": 0.29498834498834503,
+          "n": 4,
+          "point": 0.30295028354729847
+        },
+        "cls_fpr": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "cls_precision": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "cls_recall": {
+          "ci_hi": 0.18402338811630847,
+          "ci_lo": 0.17302123552123552,
+          "n": 4,
+          "point": 0.17853868406965753
+        },
+        "safe_collision": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_ego_clear_time_censored_s": {
+          "ci_hi": 12.5,
+          "ci_lo": 12.5,
+          "n": 4,
+          "point": 12.5
+        },
+        "safe_ego_did_not_clear": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        },
+        "safe_hard_braking_count": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_max_drac_mps2": {
+          "ci_hi": 32.3766145712436,
+          "ci_lo": 32.3766145712436,
+          "n": 4,
+          "point": 32.3766145712436
+        },
+        "safe_min_gap_m": {
+          "ci_hi": 0.3599999999999639,
+          "ci_lo": 0.3599999999999639,
+          "n": 4,
+          "point": 0.3599999999999639
+        },
+        "safe_min_ttc_s": {
+          "ci_hi": 0.17141736517999512,
+          "ci_lo": 0.17141736517999512,
+          "n": 4,
+          "point": 0.17141736517999512
+        },
+        "safe_missed_warning": {
+          "ci_hi": 1.0,
+          "ci_lo": 1.0,
+          "n": 4,
+          "point": 1.0
+        },
+        "safe_pet_s": {
+          "ci_hi": 0.0,
+          "ci_lo": 0.0,
+          "n": 4,
+          "point": 0.0
+        }
+      },
+      "n_defined": {
+        "cls_auroc": 4,
+        "cls_detection_latency_ms": 4,
+        "cls_f1": 4,
+        "cls_fpr": 4,
+        "cls_precision": 4,
+        "cls_recall": 4,
+        "safe_collision": 4,
+        "safe_ego_clear_time_censored_s": 4,
+        "safe_ego_did_not_clear": 4,
+        "safe_hard_braking_count": 4,
+        "safe_max_drac_mps2": 4,
+        "safe_min_gap_m": 4,
+        "safe_min_ttc_s": 4,
+        "safe_missed_warning": 4,
+        "safe_pet_s": 4
+      },
+      "n_runs": 4
+    }
+  ],
+  "config": {
+    "attack_levels": [
+      "benign",
+      "spoof_longitudinal_large",
+      "spoof_lateral_medium",
+      "replay_medium"
+    ],
+    "audit_seeds_per_cell": 1,
+    "detector_ids": [
+      "plausibility",
+      "trajectory",
+      "combined"
+    ],
+    "disturbance_levels": [
+      "nominal"
+    ],
+    "experiment_id": "smoke",
+    "n_bootstrap": 400,
+    "n_calibration_seeds": 3,
+    "n_evaluation_seeds": 4,
+    "notes": "Smoke design: exercises the protocol end to end; not a measurement.",
+    "output_dir": "results/smoke",
+    "overwrite": true,
+    "safety_factor": 1.25,
+    "seed_base": 1000,
+    "target_fpr": 0.01
+  },
+  "design_hash": "24bf75595b64c5ff7e12d6454fe6cb05b14aa590ade7faa0243213271ebb1410",
+  "rank_disagreement": [
+    {
+      "attack_level": "replay_medium",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 1.0,
+        "trajectory": 1.0
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_collision",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "best_by_classification": "combined, plausibility",
+      "best_by_safety": "combined, plausibility, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.9766202283698084,
+        "plausibility": 0.9766202283698084,
+        "trajectory": 0.2856340709787724
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_collision",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.30295028354729847,
+        "trajectory": 0.30295028354729847
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_collision",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "replay_medium",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 1.0,
+        "trajectory": 1.0
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_missed_warning",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "best_by_classification": "combined, plausibility",
+      "best_by_safety": "combined, plausibility, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.9766202283698084,
+        "plausibility": 0.9766202283698084,
+        "trajectory": 0.2856340709787724
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_missed_warning",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.30295028354729847,
+        "trajectory": 0.30295028354729847
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_missed_warning",
+      "safety_scores": {
+        "combined": 1.0,
+        "plausibility": 1.0,
+        "trajectory": 1.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "replay_medium",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 1.0,
+        "trajectory": 1.0
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_max_drac_mps2",
+      "safety_scores": {
+        "combined": 4.495437315830075,
+        "plausibility": 4.495437315830075,
+        "trajectory": 4.495437315830075
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "best_by_classification": "combined, plausibility",
+      "best_by_safety": "trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.9766202283698084,
+        "plausibility": 0.9766202283698084,
+        "trajectory": 0.2856340709787724
+      },
+      "classification_tied": true,
+      "disagree": true,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_max_drac_mps2",
+      "safety_scores": {
+        "combined": 4.495437315830075,
+        "plausibility": 4.495437315830075,
+        "trajectory": 3.7607524294614274
+      },
+      "safety_tied": false
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.30295028354729847,
+        "trajectory": 0.30295028354729847
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_max_drac_mps2",
+      "safety_scores": {
+        "combined": 32.3766145712436,
+        "plausibility": 32.3766145712436,
+        "trajectory": 32.3766145712436
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "replay_medium",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 1.0,
+        "trajectory": 1.0
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_min_gap_m",
+      "safety_scores": {
+        "combined": 10.440457172913632,
+        "plausibility": 10.440457172913632,
+        "trajectory": 10.440457172913632
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "best_by_classification": "combined, plausibility",
+      "best_by_safety": "trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.9766202283698084,
+        "plausibility": 0.9766202283698084,
+        "trajectory": 0.2856340709787724
+      },
+      "classification_tied": true,
+      "disagree": true,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_min_gap_m",
+      "safety_scores": {
+        "combined": 10.201179642979293,
+        "plausibility": 10.201179642979293,
+        "trajectory": 13.543532792905284
+      },
+      "safety_tied": false
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.30295028354729847,
+        "trajectory": 0.30295028354729847
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_min_gap_m",
+      "safety_scores": {
+        "combined": 0.3599999999999639,
+        "plausibility": 0.3599999999999639,
+        "trajectory": 0.3599999999999639
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "replay_medium",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 1.0,
+        "trajectory": 1.0
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_ego_did_not_clear",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_lateral_medium",
+      "best_by_classification": "combined, plausibility",
+      "best_by_safety": "combined, plausibility, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.9766202283698084,
+        "plausibility": 0.9766202283698084,
+        "trajectory": 0.2856340709787724
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_ego_did_not_clear",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    },
+    {
+      "attack_level": "spoof_longitudinal_large",
+      "best_by_classification": "combined, trajectory",
+      "best_by_safety": "combined, trajectory",
+      "classification_metric": "cls_f1",
+      "classification_scores": {
+        "combined": 0.30295028354729847,
+        "trajectory": 0.30295028354729847
+      },
+      "classification_tied": true,
+      "disagree": false,
+      "disturbance_level": "nominal",
+      "safety_metric": "safe_ego_did_not_clear",
+      "safety_scores": {
+        "combined": 0.0,
+        "plausibility": 0.0,
+        "trajectory": 0.0
+      },
+      "safety_tied": true
+    }
+  ]
+}

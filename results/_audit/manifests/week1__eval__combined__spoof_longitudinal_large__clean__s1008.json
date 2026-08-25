@@ -1,0 +1,23 @@
+{
+  "attack_level": "spoof_longitudinal_large",
+  "config_hash": "df307e0dac9e5f9541b6c006c333134e350541b8642742efe73b7898e12788ae",
+  "created_utc": "2026-08-23T18:30:33+00:00",
+  "detector_id": "combined",
+  "disturbance_level": "clean",
+  "events_path": "results/_audit/events/week1__eval__combined__spoof_longitudinal_large__clean__s1008.jsonl",
+  "events_sha256": "314d09842d2ac717d226569e1d8e65bbd002c8a268aae74111075d6a287673fa",
+  "extra": {
+    "steps_taken": 125,
+    "thresholds": {
+      "eps_road_m": 0.5,
+      "tau_age_ms": 60.0,
+      "tau_r_m": 1.7334755811985614
+    }
+  },
+  "n_events": 124,
+  "role": "evaluation",
+  "run_id": "week1:eval:combined:spoof_longitudinal_large:clean:s1008",
+  "scenario_id": "blind_intersection_v1",
+  "seed": 1008,
+  "software_version": "v2xguard-0.1.0"
+}
