@@ -1,3 +1,35 @@
-﻿# V2X-Guard runtime dependencies
+# V2X-Guard week-1 runtime dependencies.
+#
+#     pip install -r requirements.txt
+#
+# The dependency list is short on purpose. Everything that decides a number -- the simulator,
+# the detectors, the calibration, the surrogate safety measures, the bootstrap, the AUROC -- is
+# implemented in this repository against numpy and the standard library, so there is no
+# third-party estimator whose defaults could quietly change a published result between versions.
+
 numpy>=1.24
+
+# Read-only convenience: lets `run --config` accept YAML. The equivalent JSON config works with
+# the standard library alone, so this is not required to reproduce anything.
 PyYAML>=6.0
+
+# ---------------------------------------------------------------------------------------------
+# Deliberately absent
+#
+# pytest      - the suite is stdlib `unittest`; run it with
+#                   PYTHONPATH=src python3 -m unittest discover -s tests -t .
+# scipy       - the percentile bootstrap and the AUROC are implemented in
+#               src/v2xguard/safety/metrics.py, ~40 lines, and unit-tested against closed-form
+#               cases. Adding scipy for two functions would widen the dependency surface of a
+#               study whose whole claim is reproducibility.
+# scikit-learn- same reasoning; the classification metrics are computed from raw counts.
+# pandas      - runs.jsonl is line-oriented JSON and is aggregated with plain dict/list code.
+#
+# Optional, for the SUMO backend only
+#
+# The SUMO backend (src/v2xguard/sim/sumo_backend.py) imports `traci` lazily and is never
+# touched by the harness, tests, or any reported result -- the whole week-1 study runs on the
+# pure-Python backend. To use it, install Eclipse SUMO (https://eclipse.dev/sumo/) and set
+# SUMO_HOME; `pip install eclipse-sumo traci` also works on some platforms. Results from the two
+# backends are NOT interchangeable: the car-following and lateral dynamics differ, so thresholds
+# must be re-calibrated before any cross-backend comparison.
