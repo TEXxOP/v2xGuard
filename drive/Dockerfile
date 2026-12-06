@@ -4,11 +4,12 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libx11-6 libxext6 libxrender1 libgl1 \
+    && apt-get install -y --no-install-recommends libx11-6 libxext6 libxrender1 libgl1 libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt \
+    && ldd /usr/local/lib/python3.11/site-packages/sumo/bin/sumo \
     && sumo --version \
     && python -c "import traci, sumolib"
 
