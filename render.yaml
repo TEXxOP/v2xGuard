@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: driveguard-sumo
+    runtime: docker
+    rootDir: drive
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DRIVEGUARD_REQUIRE_TOKEN
+        value: "1"
+      - key: DRIVEGUARD_CONTROL_TOKEN
+        generateValue: true
+      - key: DRIVEGUARD_ALLOW_LOCAL_ORIGINS
+        value: "0"
+      - key: DRIVEGUARD_ALLOWED_ORIGINS
+        value: ""
